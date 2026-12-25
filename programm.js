@@ -38,6 +38,8 @@ function build({d,n,b,min,seed=1}){const R=rng(seed),used={},weights=b.includes(
  return days}
 // Álag á viku: fjöldi daga og setta á hvern vöðvahóp. Hjálparvöðvar telja hálft sett.
 function load(days){return GROUPS.map(g=>{let dn=0,s=0;for(const d of days){let hit=0;for(const e of d.ex){const k=EX[e.i].o.indexOf(g);if(k>=0){hit=1;s+=k?e.s/2:e.s}}dn+=hit}return{g,d:dn,s}})}
+// Vöðvahópar dagsins: aðalvöðvahópur hverrar æfingar, í föstri röð
+const dayGroups=d=>GROUPS.filter(g=>d.ex.some(e=>EX[e.i].o[0]===g)).map((g,i)=>i?g.toLowerCase():g).join(', ').replace(/, ([^,]*)$/,' og $1');
 const kind=i=>EX[i].u?'s':EX[i].b.includes('t')?'t':EX[i].b.includes('h')?'h':EX[i].kg?'k':'l';
 const harder=i=>{const m=EX[i].h.match(/\{([^|}]+)\|/);return m&&m[1]};
 const kg=w=>String(Math.round(w*100)/100).replace('.',',')+' kg';
