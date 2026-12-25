@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="is"><head><meta charset="utf-8">
+<title>Styrktarsafnið</title>
+<meta name="description" content="Styrktaræfingar til að gera heima með handlóðum, teygjum og eigin líkamsþyngd. Æfingasafn með myndböndum, prógrömm og æfingadagbók.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#35204a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2335204a'/%3E%3Cpath d='M9 16h14' stroke='%23ffd257' stroke-width='3'/%3E%3Cpath d='M8 9v14M24 9v14' stroke='%23ff7a59' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1129);--ink:light-dark(#2a1838,#f8eefb);--soft:light-dark(#66547a,#c4b2d3);--line:light-dark(#e2d8ea,#493659);
+--plum:#35204a;--coral:#ff7a59;--sun:#ffd257;--yb:light-dark(#e6dcf2,#38264c);--ab:light-dark(#ffe0d6,#51291f);--link:light-dark(#a8330f,#ffa58d);--y:light-dark(#5b3a86,#c9a8f2);--a:light-dark(#d4481f,#ff8a6b);--far:light-dark(#b39fcd,#7d609f);--afar:light-dark(#f2a48e,#a0503b);--g:light-dark(#dd8500,#ffd257)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 'Alegreya Sans',Candara,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;text-wrap:balance}h1{font-size:clamp(34px,5.5vw,52px)}h2{font-size:clamp(24px,3vw,30px)}h3{font-size:20px}
+p{margin:0;max-width:62ch}a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--plum);color:#fff}header .w{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px;padding-block:6px}
+header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}header .logo{font-weight:800;font-size:23px;margin-right:auto}
+nav{display:flex;gap:18px}nav a[aria-current]{box-shadow:inset 0 -3px var(--coral)}
+main{padding-bottom:64px}
+input,select,button{font:inherit;color:inherit;min-height:44px}
+input,select{background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:6px 14px}
+.soft{color:var(--soft)}.sm{font-size:16px}
+/* forsíða */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo a{color:#fff;text-decoration:none;display:flex;flex-direction:column;padding:28px max(16px,4vw) 0;overflow:hidden;background:var(--plum)}
+.duo a+a{background:var(--coral);color:#2a1220}.duo b{font-size:clamp(34px,6vw,60px);line-height:1;font-weight:800}
+.duo svg{display:block;width:100%;max-width:520px;margin:auto auto 0;--p:var(--plum);--n:#cdb3ee;--f:#80639f}.duo a+a svg{--p:var(--coral);--n:#4a1826;--f:#a83e2c}
+.duo a:hover b{text-decoration:underline;text-decoration-thickness:4px}
+.find{padding-block:28px}.find form{display:flex;gap:10px;margin-top:10px}.combo{flex:1;position:relative}.combo input{width:100%;min-height:48px}.find,.bar{scroll-margin-top:4px}
+.hl{position:absolute;z-index:5;top:calc(100% + 6px);left:0;right:0;max-height:min(440px,52vh);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 14px 34px #1d112955;padding:6px}
+@media(min-width:601px){.bar .hl{right:auto;width:max(100%,400px)}}.hl[hidden]{display:none}.hl b{display:block;padding:10px 10px 4px;font-size:16px;color:var(--soft)}
+.hl a{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;min-height:52px;padding:4px 10px 4px 4px;border-radius:9px;color:inherit;text-decoration:none}.hl a:hover,.hl a[aria-selected=true]{background:var(--yb)}
+.hl .pic{border-radius:7px}.hl strong{display:block;line-height:1.15}.hl p{padding:12px 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:8px 22px;border:0;border-radius:8px;background:var(--plum);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+:root .btn.go{background:var(--coral);color:#2a1220}
+section{padding-top:36px}section>h2{margin-bottom:16px}
+/* spjöld */
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:22px 16px}
+.c{color:inherit;text-decoration:none;display:block}.c:hover h3{text-decoration:underline}
+.pic{display:block;border-radius:12px;overflow:hidden}.y{--p:var(--yb);background:var(--yb);--n:var(--y);--f:var(--far)}.a{--p:var(--ab);background:var(--ab);--n:var(--a);--f:var(--afar)}
+.pic svg,.st svg{display:block;width:100%}.c h3{margin:8px 0 2px}
+.lv{display:inline-flex;align-items:center;gap:7px;font-size:16px;color:var(--soft)}.lv i{display:inline-flex;gap:3px}.lv i u{width:8px;height:8px;border-radius:9px;border:1.5px solid currentColor}.lv i u.on{background:currentColor}
+.t{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 20px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px;padding:14px 6px}
+/* síur */
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px;align-items:center}.bar .combo{flex:1 1 220px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1.5px solid var(--line);background:none;border-radius:8px;padding:4px 14px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+/* tími og staða */
+.play{align-self:start;border-radius:12px;overflow:hidden;background:#000}.play iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.back{position:sticky;top:0;z-index:2;background:var(--sun);color:#2a1838}.back .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+.back a{color:inherit;font-weight:700;min-height:48px;display:inline-flex;align-items:center}.back .x{margin-left:auto}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding-top:28px;align-items:center}
+.info{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 20px}
+.st a{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;color:inherit;text-decoration:none;padding:4px;border-radius:12px}.st a:hover strong{text-decoration:underline}.st .pic{border-radius:9px}.st strong{display:block;font-size:19px;line-height:1.15;color:var(--link)}
+.st a.last{outline:2.5px solid var(--coral)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px}
+ol.s{padding-left:1.3em;margin:0;font-size:19px}ol.s li{padding:5px 0 5px 4px}ol.s li::marker{font-weight:800;color:var(--link)}
+dl{margin:0}dt{font-weight:800;font-size:20px}dd{margin:0 0 16px}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:32px}
+footer{background:var(--plum);color:#e9dcf3;padding-block:26px;font-size:16px}
+@media(max-width:720px){.top,.two{grid-template-columns:minmax(0,1fr)}.duo a{padding-top:20px}.duo a span{font-size:16px;line-height:1.3}header .w{column-gap:16px}nav{gap:16px}}
+@media(max-width:600px){.find .combo{position:static}.find form{position:relative}.hl .lv{font-size:0;gap:0}.back .w{flex-wrap:nowrap}.back .x{flex:none;font-size:16px}.back a{line-height:1.2;padding-block:6px}.seg{width:100%;gap:5px}.seg button{flex:1 1 auto;padding:4px 6px;font-size:16px}.bar select{width:100%}.pn .btn{width:100%}}
+@media(max-width:720px),(max-height:500px){#sv.pic svg{max-height:min(230px,60vh)}}
+@media(max-width:350px){.c h3{font-size:16px!important}}
+@media(max-width:430px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.c h3{font-size:18px}}
+
+/* prógramm */
+[hidden]{display:none!important}
+.hl button{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;min-height:52px;width:100%;padding:4px 10px 4px 4px;border:0;border-radius:9px;background:none;text-align:left;cursor:pointer}.hl button:hover,.hl button[aria-selected=true]{background:var(--yb)}
+.btn.o{background:none;color:inherit;border:1.5px solid var(--line)}.btn.big{min-height:64px;font-size:21px;width:100%}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg button{font-weight:500}.f{border:0;margin:0;padding:0;display:grid;gap:6px}.f legend{font-weight:800;padding:0 0 6px}.gen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;padding-top:22px}
+.day{padding-top:30px}.day>header{all:unset;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:10px}.day h2{margin:0}.day header .btn{margin-left:auto}
+.pl{list-style:none;margin:0;padding:0}.pl>li{border-top:1.5px solid var(--line);padding:6px 0}.pl>li:last-child{border-bottom:1.5px solid var(--line)}
+.pl .e{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;color:inherit;text-decoration:none}.pl .e strong{display:block;font-size:19px;line-height:1.15;color:var(--link)}.pl .e:hover strong{text-decoration:underline}.pl .pic{border-radius:9px}.pl .rx{text-align:right;font-weight:700;white-space:nowrap}.pl .rx span{display:block;font-weight:400}
+.last{outline:2.5px solid var(--coral);border-radius:10px}
+.ed{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 4px}.ed .btn{min-height:44px;padding:4px 14px}.ed label{font-size:16px;color:var(--soft);display:flex;align-items:center;gap:6px}.ed input{width:62px;padding:4px 8px;text-align:center}
+.pl .bar{padding-block:8px}.bal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 20px;margin:0}.bal dt{font-size:17px}.bal dd{margin:0;color:var(--soft)}
+.note{border-radius:12px;background:var(--yb);padding:14px 16px;max-width:none}.note.a{background:var(--ab)}.note p+p{margin-top:6px}
+.mine{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}.mine .it{border:1.5px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.log{list-style:none;margin:0;padding:0}.log li{border-top:1.5px solid var(--line)}.log a{display:flex;justify-content:space-between;gap:12px;min-height:52px;align-items:center;color:inherit;text-decoration:none}.log a:hover strong{text-decoration:underline}
+/* æfingadagur */
+.go2{max-width:640px;margin:auto;padding:14px 16px 150px}.dots{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 12px}.dots button{flex:1 0 46px;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:none;font-weight:700;cursor:pointer}.dots button.ok{background:var(--yb);border-color:var(--yb)}.dots button[aria-current]{background:var(--plum);border-color:var(--plum);color:#fff}
+.now{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:16px;align-items:center}.now h1{font-size:clamp(26px,7vw,36px)}.now a{display:inline-flex;align-items:center;min-height:44px}
+.sets{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}.sets>li{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.sets>li.cur{border:2.5px solid var(--coral);padding:12px}.ln{display:grid;grid-template-columns:1fr 64px;align-items:stretch}.ln button{border:0;background:none;min-height:56px;cursor:pointer;text-align:left;padding:6px 16px;font-size:19px}.ln .ck{text-align:center;padding:0;font-size:26px;font-weight:800;border-left:1.5px solid var(--line)}.done .ck{background:var(--coral);color:#2a1220}
+.stp{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:center;margin-top:10px}.stp button{min-height:60px;border-radius:12px;border:0;background:var(--yb);font-size:30px;font-weight:700;cursor:pointer;touch-action:manipulation}.stp label{display:flex;flex-direction:column;align-items:center;font-size:16px;color:var(--soft)}.stp input,.stp select{width:100%;max-width:170px;text-align:center;text-align-last:center;font-size:26px;font-weight:800;color:var(--ink);padding:2px 6px}
+.cur .btn.big{margin-top:14px;touch-action:manipulation}
+.dock{position:fixed;z-index:4;left:0;right:0;bottom:0;background:var(--plum);color:#fff;padding-bottom:env(safe-area-inset-bottom)}.dock .in{max-width:640px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.dock .btn{min-height:56px;font-size:19px;padding-inline:8px}.dock .btn.o{border-color:#ffffff66}.dock .btn[disabled]{opacity:.45}
+.clk{grid-column:1/-1;display:flex;align-items:center;gap:10px}.clk[hidden]{display:none}.clk b{font-size:44px;line-height:1;font-variant-numeric:tabular-nums;min-width:112px}.clk span{flex:1;line-height:1.15}.clk .btn{background:#ffffff24}.track{position:absolute;left:0;top:0;height:5px;background:var(--sun);width:0}
+body.train footer{display:none}
+@media(max-width:720px){.gen{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header .w{column-gap:12px}nav{gap:14px}.pl .e{grid-template-columns:64px minmax(0,1fr) auto;gap:10px}.day header .btn{margin-left:0;width:100%}.gen .seg button{min-height:48px}}
+@media(max-width:430px){header .w{padding-block:2px}header .logo{font-size:21px}.now{grid-template-columns:minmax(0,112px) 1fr;gap:12px}.clk .btn{font-size:16px;padding-inline:10px}.clk b{font-size:38px;min-width:92px}}
+@media(max-width:600px){.pl .bar{position:relative}.pl .bar .combo{position:static}.day>.bar .hl{width:auto}}
+@media(max-width:374px){.duo b{font-size:28px}}
+@media(max-height:500px){.dock .in{padding-block:4px}.dock .btn{min-height:46px}}
+@media print{header,footer,.btn,.back,.bar{display:none!important}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#forsida">Styrktarsafnið</a><nav aria-label="Aðalvalmynd"><a href="#safn" id="n-safn">Æfingar</a><a href="#timar" id="n-timar">Tímar</a><a href="#programm" id="n-programm">Prógramm</a></nav></div></header>
+<main id="m" tabindex="-1" style="outline:0"></main>
+<footer><div class="w"><p>Hitaðu upp í nokkrar mínútur og hættu ef þú finnur sting. Leitaðu ráða hjá lækni eða sjúkraþjálfara ef þú ert með meiðsli, sjúkdóm eða á meðgöngu.</p><p style="padding-top:8px">Myndböndin eru í eigu þeirra sem gerðu þau og spilast frá YouTube.</p></div></footer>
+<script src="data.js"></script>
+<script src="programm.js"></script>
+<script src="app.js"></script>
+</body></html>
