@@ -3,9 +3,11 @@ const GROUPS=['Brjóst','Bak','Axlir','Handleggir','Kviður','Rass','Fætur'];
 const BANDS=['','Mjög létt','Létt','Miðlungs','Stíf','Mjög stíf'];
 // Hlutverk: lp lárétt pressa, vp axlapressa, sl hliðarlyfta, tr þríhöfði, hl róður, vl niðurtog, rd aftanverðar axlir, bi tvíhöfði,
 // sq hnébeygja, lu framstig, hi réttstaða, gl rass, ca kálfar, co kviður. Þau mikilvægustu eru fremst og falla síðast út þegar tíminn er stuttur.
+// Einn dagur er allur líkaminn og má endurtaka að vild. Frá tveimur dögum skiptast vöðvahóparnir á daga.
 const SPLIT={
- 2:[['Allur líkaminn A','Mán','sq lp hl vp co hi bi tr sl ca'],['Allur líkaminn B','Fim','hi lp hl vp co lu tr bi rd gl']],
- 3:[['Allur líkaminn A','Mán','sq lp hl vp co hi bi tr ca'],['Allur líkaminn B','Mið','hi lp vl vp co lu tr bi rd'],['Allur líkaminn C','Fös','lu lp hl sl co gl bi tr sq']],
+ 1:[['Allur líkaminn','','sq lp hl vp co hi bi tr sl gl ca']],
+ 2:[['Efri hluti','Mán','lp hl vp bi tr vl sl rd'],['Neðri hluti og kviður','Fim','sq hi co lu gl ca co']],
+ 3:[['Ýta','Mán','lp vp tr sl lp2 tr'],['Toga','Mið','hl vl bi rd hl bi'],['Fætur og kviður','Fös','sq hi co lu gl ca co']],
  4:[['Efri hluti A','Mán','lp hl vp bi tr vl sl rd'],['Neðri hluti A','Þri','sq hi co lu gl ca co'],['Efri hluti B','Fim','vp vl lp hl tr bi rd sl'],['Neðri hluti B','Fös','hi lu co sq gl ca co']],
  5:[['Ýta','Mán','lp vp tr sl lp2 tr'],['Toga','Þri','hl vl bi rd hl bi'],['Fætur','Mið','sq hi co lu gl ca co'],['Ýta og fætur','Fös','lp sq vp lu tr gl sl'],['Toga og kviður','Lau','hl co vl bi rd co bi']],
  6:[['Ýta A','Mán','lp vp tr sl lp2 tr'],['Toga A','Þri','hl vl bi rd hl bi'],['Fætur A','Mið','sq hi co lu gl ca co'],['Ýta B','Fim','vp lp tr lp2 sl tr'],['Toga B','Fös','vl hl bi rd hl bi'],['Fætur B','Lau','hi lu co sq gl ca co']]};
@@ -25,7 +27,7 @@ function build({d,n,b,min,seed=1}){const R=rng(seed),used={},weights=b.includes(
   return c.map(i=>[score(i),i]).sort((x,y)=>x[0]-y[0])[0][1]};
  const sets=min>=45?3:2,budget=min*60-180;
  const days=SPLIT[d].map(([name,dow,sl])=>{const ex=[];let t=0;
-  const slots=sl.split(' '),least=d<4?5:4;
+  const slots=sl.split(' '),least=d===1?5:4;
   for(const s of slots){const i=pick(s,ex);if(!i)continue;const e=item(i,sets);if(min<=20)e.r=Math.min(e.r,45);else if(min<=30)e.r=Math.min(e.r,60);
    if(ex.length>=least&&t+secs(e)>budget)continue;ex.push(e);t+=secs(e);used[i]=(used[i]||0)+1}
   // Án lóða og teygja verða sumir dagar stuttir og þá er fyllt upp með kviðæfingum

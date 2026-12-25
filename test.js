@@ -12,14 +12,15 @@ for(const c of CLASSES){assert(yt.test(c.yt),c.id);assert(c.st.length&&new Set(c
 // Hlutverk sem reyna á sama vöðvahóp mega ekki lenda á tveimur dögum í röð
 const DOW=['Mán','Þri','Mið','Fim','Fös','Lau','Sun'],TAG={lp:'brjóst',lp2:'brjóst',vp:'axlir',sl:'axlir',hl:'bak',hl0:'bak',vl:'bak',rd:'bak',bi:'tvíhöfði',tr:'þríhöfði',sq:'fætur',lu:'fætur',hi:'fætur',gl:'fætur',ca:'fætur',co:'kviður'};
 let k=0;
-for(const d of[2,3,4,5,6])for(const n of[1,2,3])for(const min of[20,30,45,60])for(let m=0;m<8;m++)for(let seed=1;seed<6;seed++){
+for(const d of[1,2,3,4,5,6])for(const n of[1,2,3])for(const min of[20,30,45,60])for(let m=0;m<8;m++)for(let seed=1;seed<6;seed++){
  const b=['h','t','s'].filter((_,j)=>m>>j&1),days=build({d,n,b,min,seed}),q=JSON.stringify({d,n,b,min,seed});k++;
  assert.equal(days.length,d,q);
  for(const D of days){assert(D.ex.length>=4,q+D.name+D.ex.length);assert(new Set(D.ex.map(e=>e.i)).size===D.ex.length,q);for(const e of D.ex){assert(canDo(e.i,b),q+e.i);assert(EX[e.i].n<=n+1,q+e.i)}
   assert(dayMin(D)<=min+6,q+D.name+' '+dayMin(D))}
- if(b.includes('h')||b.includes('t'))for(const l of load(days))assert(l.d>=2,q+l.g+' '+l.d);
+ if(b.includes('h')||b.includes('t'))for(const l of load(days))assert(l.d>=(d<4?1:2),q+l.g+' '+l.d);
  const tags=days.map(D=>new Set(D.ex.map(e=>TAG[EX[e.i].r])));
  for(let i=0;i<d;i++)for(let j=0;j<d;j++)if((DOW.indexOf(days[j].dow)-DOW.indexOf(days[i].dow)+7)%7===1&&i!==j&&(b.includes('h')||b.includes('t')))for(const t of tags[i])assert(!tags[j].has(t),q+days[i].name+'>'+days[j].name+' '+t)}
+for(const d in SPLIT)assert.equal(SPLIT[d].some(x=>/Allur/.test(x[0])),d==='1','allur líkaminn aðeins á eins dags prógrammi');
 const e={i:'golfpressa',s:3,lo:8,hi:12};
 assert.equal(advice(e,[[10,12],[10,12],[10,12]]).w,12);assert.equal(advice(e,[[10,12],[10,11],[10,12]]).up,0);assert.equal(advice(e,[[10,12],[10,12]]).up,0);assert.equal(advice(e,null),null);
 assert.equal(advice({i:'teygjukreppa',s:2,hi:15},[[2,15],[2,16]]).w,3);assert.equal(advice({i:'armbeygja',s:1,hi:15},[[0,15]]).go,'armbeygja-fotahaed');
