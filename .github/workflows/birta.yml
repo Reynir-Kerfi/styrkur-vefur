@@ -25,6 +25,8 @@ jobs:
           node-version: 22
       - run: node test.js
       - run: mkdir dist && cp index.html data.js programm.js app.js dist/
+      # Útgáfunúmer á skrárnar svo vafrinn sýni nýjustu útgáfu strax
+      - run: sed -i -E "s/src=\"(data|programm|app)\.js\"/src=\"\1.js?v=${GITHUB_SHA::7}\"/g" dist/index.html && test $(grep -o 'js?v=' dist/index.html | wc -l) -eq 3
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
